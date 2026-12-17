@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111522"><title>Motion Studio · Avatar Dance Workout</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html"><span class="logo">M</span><span>motion<span class="accent">studio.</span><small>AVATAR DANCE WORKOUT</small></span></a><nav><a id="cameraNav" href="?view=camera">Camera</a><a id="avatarNav" href="?view=avatar">Avatar</a></nav><div class="pill"><span class="dot" id="connectionDot"></span><span id="connection">Local session</span></div></header>
+<main>
+<section id="cameraPage" hidden>
+<div class="heading"><div><p class="eyebrow">MOTION CAPTURE</p><h1>Move. Make it move.</h1><p>Use your camera or a dance clip to animate your avatar in real time.</p></div><a class="button primary" id="openAvatar" href="?view=avatar" target="_blank" rel="noopener">Open avatar window <span>↗</span></a></div>
+<div class="layout">
+<div class="card main-card">
+<div class="cardheader"><div><span class="icon">◉</span> Camera feed</div><span id="sourceBadge" class="tag">STANDBY</span></div>
+<div class="video-stage" id="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><div id="emptyStage" class="empty"><div class="target-icon"><span></span><span></span><span></span><span></span>◉</div><h2>Ready when you are</h2><p>Start your webcam, or select a video clip.</p></div><span id="trackBadge" class="video-label">● Waiting for input</span></div>
+<div class="controls"><button id="startCamera" class="button primary">Start camera</button><label class="button secondary" for="videoFile">Choose video</label><input id="videoFile" type="file" accept="video/*" hidden><button id="stop" class="button secondary" disabled>Stop</button><button id="demo" class="button subtle">Try sample motion</button></div>
+<div class="message" id="message" role="status">Position your whole body within the frame for best results.</div>
+</div>
+<aside class="sidebar">
+<div class="card timer-card"><p class="eyebrow">WORKOUT TIMER</p><div class="timer" id="timer">00:00</div><div class="timer-actions"><button class="button primary" id="timerToggle">Start</button><button class="button secondary" id="timerReset">Reset</button></div></div>
+<div class="card settings"><h2>Motion settings</h2><label class="switchrow"><span>Mirror view<small>Follow your reflection</small></span><input type="checkbox" id="mirror" checked></label><label class="switchrow"><span>Show skeleton<small>Display detected joints</small></span><input type="checkbox" id="skeleton" checked></label><div class="metric"><span>Detection rate</span><b id="fps">—</b></div><div class="metric"><span>Pose confidence</span><b id="confidence">—</b></div></div>
+<div class="card guide"><h2>Quick setup</h2><ol><li>Open the avatar window.</li><li>Start camera and allow access.</li><li>Step back until your full body is visible.</li><li>Move and watch your avatar.</li></ol></div>
+</aside>
+</div>
+</section>
+<section id="avatarPage" hidden>
+<div class="heading"><div><p class="eyebrow">VIRTUAL DANCE FLOOR</p><h1>Your digital double.</h1><p>Live movement from the camera window.</p></div><a class="button secondary" href="?view=camera" target="_blank" rel="noopener">Open camera window ↗</a></div>
+<div class="card avatar-card"><div class="cardheader"><div><span class="icon">◇</span> Avatar stage</div><span class="tag" id="avatarBadge">WAITING</span></div><div id="avatarStage"><canvas id="avatarCanvas"></canvas><div class="avatar-hud"><span class="live-mark" id="avatarStatus">● Waiting for a pose</span><span class="hud-timer" id="avatarTimer">00:00</span></div><div class="avatar-hint" id="avatarHint">Open the camera window and start tracking.</div></div><div class="avatar-footer"><span>Original 3D cartoon avatar</span><button id="fullscreen" class="button secondary">Fullscreen ⛶</button></div></div>
+</section>
+<footer><span>Motion Studio · Work 7 AI</span><span>Camera processing stays on this device.</span></footer>
+</main><script type="module" src="./app.js"></script>
+</body></html>
